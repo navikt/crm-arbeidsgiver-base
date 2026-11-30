@@ -32,4 +32,8 @@
     </caseValues>
     <gender>Neuter</gender>
     <nameFieldLabel>Samarbeidsområde</nameFieldLabel>
+    <validationRules>
+        <errorMessage><!-- Du må bekrefte at teksten er fri for persondata --></errorMessage>
+        <name>No_person_data_must_be_true</name>
+    </validationRules>
 </CustomObjectTranslation>

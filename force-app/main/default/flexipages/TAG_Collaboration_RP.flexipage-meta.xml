@@ -123,6 +123,22 @@
                 <identifier>RecordTAG_Notes__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>flexipage:blankSpace</componentName>
+                <identifier>flexipage_blankSpace3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>required</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TAG_NoPersonInformation__c</fieldItem>
+                <identifier>RecordTAG_NoPersonInformation_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-8e4b65bb-2c84-41a2-8c2d-32cbc78010e9</name>
         <type>Facet</type>
     </flexiPageRegions>
