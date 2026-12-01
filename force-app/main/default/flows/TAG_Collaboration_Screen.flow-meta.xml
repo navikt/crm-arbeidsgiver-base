@@ -38,53 +38,12 @@
     </actionCalls>
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
-    <assignments>
-        <name>Set_abort_variable_to_true</name>
-        <label>Set abort variable to true</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>abortAction</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <booleanValue>true</booleanValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Recommended_action</targetReference>
-        </connector>
-    </assignments>
     <customProperties>
         <name>ScreenProgressIndicator</name>
         <value>
             <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
         </value>
     </customProperties>
-    <decisions>
-        <name>Is_abort_value_true</name>
-        <label>Is abort value true?</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Abort_Screen</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Yes true</defaultConnectorLabel>
-        <rules>
-            <name>Not_true</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>abortAction</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Navigate_to_next_screen</targetReference>
-            </connector>
-            <label>Not true</label>
-        </rules>
-    </decisions>
     <decisions>
         <name>What_closed_reason</name>
         <label>What closed reason?</label>
@@ -156,6 +115,14 @@
         </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>ResultExploreFormula</name>
+        <dataType>String</dataType>
+        <expression>CASE({!Get_Employer_Inquiry.TAG_ClosedReason__c}, 
+  &apos;Utforsker samarbeid videre / oppfølging planlagt&apos;, null,
+         &apos;Vi inngår samarbeid&apos;
+)</expression>
+    </formulas>
     <formulas>
         <name>StatusFormula</name>
         <dataType>String</dataType>
@@ -243,6 +210,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>TAG_ResultExplore__c</field>
+            <value>
+                <elementReference>ResultExploreFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>TAG_ShortDescription__c</field>
             <value>
                 <elementReference>Description</elementReference>
@@ -270,7 +243,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Is_abort_value_true</targetReference>
+            <targetReference>Recommended_action</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -284,78 +257,6 @@
         <object>EmployerInquiry__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <screens>
-        <name>Abort_Screen</name>
-        <label>Abort Screen</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <connector>
-            <targetReference>Set_abort_variable_to_true</targetReference>
-        </connector>
-        <fields>
-            <name>AbortMessage</name>
-            <extensionName>flowruntime:message</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>messageType</name>
-                <value>
-                    <stringValue>info</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>messageContent</name>
-                <value>
-                    <stringValue>Handlingen er avbrutt. Du kan lukke vinduet</stringValue>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <showFooter>false</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
-    <screens>
-        <name>Navigate_to_next_screen</name>
-        <label>Navigate to next screen</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <connector>
-            <targetReference>Set_abort_variable_to_true</targetReference>
-        </connector>
-        <fields>
-            <name>NavigateToScreen</name>
-            <extensionName>c:fcFlowNextScreenNavigator</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <storeOutputAutomatically>true</storeOutputAutomatically>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <showFooter>false</showFooter>
-        <showHeader>false</showHeader>
-    </screens>
     <screens>
         <name>NavigateToCollaboration</name>
         <label>Navigate To Collaboration</label>
@@ -548,6 +449,7 @@
                     <dataType>String</dataType>
                     <fieldText>Gi samarbeidsområdet ditt en beskrivende tittel</fieldText>
                     <fieldType>InputField</fieldType>
+                    <helpText>&lt;p&gt;&lt;span style=&quot;font-size: 11.36px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);&quot;&gt;Ikke skriv personopplysninger i dette feltet. Lag en beskrivende tittel for samarbeidet&lt;/span&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <styleProperties>
@@ -738,6 +640,7 @@
             <dataType>String</dataType>
             <fieldText>Kort beskrivelse av målet for samarbeidet</fieldText>
             <fieldType>InputField</fieldType>
+            <helpText>&lt;p&gt;&lt;span style=&quot;font-size: 11.36px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);&quot;&gt;Ikke skriv personopplysninger i dette feltet. Gi en kort beskrivelse av hva arbeidsgiver ønsker å oppnå ved samarbeidet&lt;/span&gt;&lt;/p&gt;</helpText>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <styleProperties>
@@ -760,17 +663,7 @@
             <targetReference>Get_Employer_Inquiry</targetReference>
         </connector>
     </start>
-    <status>Active</status>
-    <variables>
-        <name>abortAction</name>
-        <dataType>Boolean</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <value>
-            <booleanValue>false</booleanValue>
-        </value>
-    </variables>
+    <status>Draft</status>
     <variables>
         <name>recordId</name>
         <dataType>String</dataType>
