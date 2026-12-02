@@ -117,6 +117,7 @@ assignPermission() {
     --name Arbeidsgiver_Beta_app \
     --name Arbeidsgiver_Kandidatutfall \
     --name Arbeidsgiver_Henvendelser \
+    --name Arbeidsgiver_Samarbeid \
     || { error $? '"sf org assign permset" command failed.'; }
 }
 
