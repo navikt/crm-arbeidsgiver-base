@@ -770,11 +770,6 @@
             <field>EmployerInquirySource__c</field>
             <table>JobPosting__c.JobPostings_Henvendelser__r.Candidate_Outcome__r</table>
         </columns>
-        <columns>
-            <checkedByDefault>false</checkedByDefault>
-            <field></field>
-            <table>JobPosting__c.JobPostings_Henvendelser__r.Candidate_Outcome__r</table>
-        </columns>
         <masterLabel>Candidate Outcome</masterLabel>
     </sections>
 </ReportType>
