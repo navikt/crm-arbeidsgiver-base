@@ -312,37 +312,42 @@ private class AccountSummaryControllerTest {
 
         Test.startTest();
         System.runAs(getUser()) {
-            AccountSummaryController.registerInquiryOpened(inquiries[0].Id);
-            AccountSummaryController.registerInquiryOpened(inquiries[0].Id);
-            AccountSummaryController.registerInquiryOpened(inquiries[1].Id);
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id, true);
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id, false);
+            AccountSummaryController.registerInquiryOpened(inquiries[1].Id, false);
         }
         System.runAs(secondUser) {
-            AccountSummaryController.registerInquiryOpened(inquiries[0].Id);
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id, false);
         }
         Test.stopTest();
 
-        List<InAppFeedback__c> feedback = [
+        Map<String, InAppFeedback__c> feedbackByInquiry = new Map<String, InAppFeedback__c>();
+        for (InAppFeedback__c record : [
             SELECT ComponentName__c, Page__c, Question__c, VoteKey__c
             FROM InAppFeedback__c
-            ORDER BY VoteKey__c
-        ];
-        Assert.areEqual(2, feedback.size(), 'One record per inquiry');
-        Set<String> keys = new Set<String>();
-        for (InAppFeedback__c record : feedback) {
-            keys.add(record.VoteKey__c);
+        ]) {
+            feedbackByInquiry.put(record.VoteKey__c, record);
             Assert.areEqual(AccountSummaryController.FEEDBACK_COMPONENT_NAME, record.ComponentName__c, 'Component');
             Assert.areEqual('EmployerInquiry__c', record.Page__c, 'Page');
-            Assert.areEqual(AccountSummaryController.FEEDBACK_QUESTION, record.Question__c, 'Question');
         }
-        Assert.isTrue(keys.contains(String.valueOf(inquiries[0].Id)), 'First inquiry registered');
-        Assert.isTrue(keys.contains(String.valueOf(inquiries[1].Id)), 'Second inquiry registered');
+        Assert.areEqual(2, feedbackByInquiry.size(), 'One record per inquiry');
+        Assert.areEqual(
+            AccountSummaryController.FEEDBACK_STATUS_ACTIVE,
+            feedbackByInquiry.get(String.valueOf(inquiries[0].Id)).Question__c,
+            'Status from first open is kept'
+        );
+        Assert.areEqual(
+            AccountSummaryController.FEEDBACK_STATUS_CALM,
+            feedbackByInquiry.get(String.valueOf(inquiries[1].Id)).Question__c,
+            'No ongoing activity status'
+        );
     }
 
     @isTest
     static void shouldNotRegisterOpenedForOtherRecords() {
         System.runAs(getUser()) {
-            AccountSummaryController.registerInquiryOpened(getAccount().Id);
-            AccountSummaryController.registerInquiryOpened(null);
+            AccountSummaryController.registerInquiryOpened(getAccount().Id, true);
+            AccountSummaryController.registerInquiryOpened(null, true);
         }
         Assert.areEqual(0, [SELECT COUNT() FROM InAppFeedback__c], 'Only inquiries are registered');
     }

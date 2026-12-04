@@ -193,7 +193,7 @@ export default class AccountSummaryHorizontal extends LightningElement {
             return;
         }
         this.hasRegisteredOpen = true;
-        registerInquiryOpened({ recordId: this.recordId }).catch(() => {});
+        registerInquiryOpened({ recordId: this.recordId, hasOngoingActivity: this.hasOngoingActivity }).catch(() => {});
     }
 
     /* SUMMARY TEXT */

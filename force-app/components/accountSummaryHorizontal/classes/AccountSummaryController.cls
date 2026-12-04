@@ -3,7 +3,9 @@ public with sharing class AccountSummaryController {
     @TestVisible
     private static final String FEEDBACK_COMPONENT_NAME = 'accountSummaryHorizontal';
     @TestVisible
-    private static final String FEEDBACK_QUESTION = 'Åpnet oversikt';
+    private static final String FEEDBACK_STATUS_ACTIVE = 'Pågående aktivitet';
+    @TestVisible
+    private static final String FEEDBACK_STATUS_CALM = 'Ingen pågående aktivitet';
 
     /**
      * @description Returns the full account summary (ongoing activity, history and written summary).
@@ -39,9 +41,10 @@ public with sharing class AccountSummaryController {
     /**
      * @description Registers in InAppFeedback__c that the component was opened on an EmployerInquiry__c.
      * Only the first open per inquiry is registered. Runs in system mode because users do not have access to InAppFeedback__c.
+     * The status of ongoing activity at the time of opening is stored in Question__c.
      */
     @AuraEnabled
-    public static void registerInquiryOpened(Id recordId) {
+    public static void registerInquiryOpened(Id recordId, Boolean hasOngoingActivity) {
         if (recordId == null || recordId.getSObjectType() != EmployerInquiry__c.SObjectType) {
             return;
         }
@@ -60,7 +63,7 @@ public with sharing class AccountSummaryController {
                 new InAppFeedback__c(
                     ComponentName__c = FEEDBACK_COMPONENT_NAME,
                     Page__c = String.valueOf(EmployerInquiry__c.SObjectType),
-                    Question__c = FEEDBACK_QUESTION,
+                    Question__c = hasOngoingActivity == true ? FEEDBACK_STATUS_ACTIVE : FEEDBACK_STATUS_CALM,
                     VoteKey__c = inquiryId
                 ),
                 AccessLevel.SYSTEM_MODE
