@@ -116,6 +116,11 @@
     </decisions>
     <environments>Default</environments>
     <formulas>
+        <name>ReminderFormula</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW() + 30</expression>
+    </formulas>
+    <formulas>
         <name>ResultExploreFormula</name>
         <dataType>String</dataType>
         <expression>CASE({!Get_Employer_Inquiry.TAG_ClosedReason__c}, 
@@ -207,6 +212,12 @@
             <field>TAG_NavUnit__c</field>
             <value>
                 <elementReference>NavUnit.recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TAG_ReminderDate__c</field>
+            <value>
+                <elementReference>ReminderFormula</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -403,7 +414,7 @@
                     <name>TentativePlan</name>
                     <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>Get_Employer_Inquiry.TAG_ClosedReason__c</elementReference>
+                        <elementReference>TypeFormula</elementReference>
                     </defaultValue>
                     <fieldText>Foreløpig plan</fieldText>
                     <fieldType>InputField</fieldType>
