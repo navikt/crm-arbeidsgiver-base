@@ -77,11 +77,15 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>badgesToDisplay</name>
-                    <value>markedssamarbeid, strategisk_partner,ia-samarbeid,muligheter,stillinger,tiltak</value>
+                    <name>displayMode</name>
+                    <value>Automatisk</value>
                 </componentInstanceProperties>
-                <componentName>badges</componentName>
-                <identifier>c_badges</identifier>
+                <componentInstanceProperties>
+                    <name>hideEmptyRows</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentName>accountSummaryHorizontal</componentName>
+                <identifier>c_accountSummaryHorizontal</identifier>
             </componentInstance>
         </itemInstances>
         <itemInstances>
