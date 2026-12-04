@@ -304,4 +304,46 @@ private class AccountSummaryControllerTest {
         );
         Assert.areEqual('A', AccountSummaryService.groupLabels(new List<String>{ 'A' }), 'Single label');
     }
+
+    @isTest
+    static void shouldRegisterInquiryOpenedOnlyOncePerInquiry() {
+        List<EmployerInquiry__c> inquiries = [SELECT Id FROM EmployerInquiry__c ORDER BY CreatedDate LIMIT 2];
+        User secondUser = TAG_TestDataFactory.createStandardUser('SUMMARY SECOND USER');
+
+        Test.startTest();
+        System.runAs(getUser()) {
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id);
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id);
+            AccountSummaryController.registerInquiryOpened(inquiries[1].Id);
+        }
+        System.runAs(secondUser) {
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id);
+        }
+        Test.stopTest();
+
+        List<InAppFeedback__c> feedback = [
+            SELECT ComponentName__c, Page__c, Question__c, VoteKey__c
+            FROM InAppFeedback__c
+            ORDER BY VoteKey__c
+        ];
+        Assert.areEqual(2, feedback.size(), 'One record per inquiry');
+        Set<String> keys = new Set<String>();
+        for (InAppFeedback__c record : feedback) {
+            keys.add(record.VoteKey__c);
+            Assert.areEqual(AccountSummaryController.FEEDBACK_COMPONENT_NAME, record.ComponentName__c, 'Component');
+            Assert.areEqual('EmployerInquiry__c', record.Page__c, 'Page');
+            Assert.areEqual(AccountSummaryController.FEEDBACK_QUESTION, record.Question__c, 'Question');
+        }
+        Assert.isTrue(keys.contains(String.valueOf(inquiries[0].Id)), 'First inquiry registered');
+        Assert.isTrue(keys.contains(String.valueOf(inquiries[1].Id)), 'Second inquiry registered');
+    }
+
+    @isTest
+    static void shouldNotRegisterOpenedForOtherRecords() {
+        System.runAs(getUser()) {
+            AccountSummaryController.registerInquiryOpened(getAccount().Id);
+            AccountSummaryController.registerInquiryOpened(null);
+        }
+        Assert.areEqual(0, [SELECT COUNT() FROM InAppFeedback__c], 'Only inquiries are registered');
+    }
 }
