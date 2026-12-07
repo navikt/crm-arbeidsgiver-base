@@ -46,17 +46,12 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Collaboration__c.TAG_ResultExplore__c</field>
+        <field>Collaboration__c.TAG_ReminderDate__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
-        <field>Collaboration__c.TAG_ShortDescription__c</field>
-        <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable>
-        <field>Collaboration__c.TAG_TentativePlan__c</field>
+        <field>Collaboration__c.TAG_ResultExplore__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

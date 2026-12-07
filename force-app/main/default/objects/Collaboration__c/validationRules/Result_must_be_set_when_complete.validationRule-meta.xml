@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Result_must_be_set_when_complete</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( ISPICKVAL(TAG_Status__c, &apos;Avslutte&apos;), ISPICKVAL(TAG_ResultExplore__c, &apos;&apos;))</errorConditionFormula>
+    <errorMessage>Feltet &quot;Resultat av utforsking&quot; må være fylt ut</errorMessage>
+</ValidationRule>

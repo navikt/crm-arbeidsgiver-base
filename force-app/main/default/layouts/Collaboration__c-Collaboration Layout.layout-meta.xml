@@ -27,15 +27,7 @@
                 <field>TAG_NavUnit__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
-                <field>TAG_ShortDescription__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Readonly</behavior>
-                <field>TAG_TentativePlan__c</field>
-            </layoutItems>
-            <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Required</behavior>
                 <field>TAG_Status__c</field>
             </layoutItems>
             <layoutItems>

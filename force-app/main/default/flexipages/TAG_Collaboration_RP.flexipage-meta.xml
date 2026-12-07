@@ -183,20 +183,20 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.TAG_ShortDescription__c</fieldItem>
-                <identifier>RecordTAG_ShortDescription_cField</identifier>
+                <fieldItem>Record.TAG_ResultExplore__c</fieldItem>
+                <identifier>RecordTAG_ResultExplore_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>readonly</value>
+                    <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.TAG_ResultExplore__c</fieldItem>
-                <identifier>RecordTAG_ResultExplore_cField</identifier>
+                <fieldItem>Record.TAG_ReminderDate__c</fieldItem>
+                <identifier>RecordTAG_ReminderDate_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-4c4eec01-8c52-417f-8cfa-89bcc29b5b05</name>

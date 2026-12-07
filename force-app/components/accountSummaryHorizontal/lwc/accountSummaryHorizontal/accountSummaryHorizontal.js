@@ -3,6 +3,7 @@ import { refreshApex } from '@salesforce/apex';
 import FORM_FACTOR from '@salesforce/client/formFactor';
 import getSummary from '@salesforce/apex/AccountSummaryController.getSummary';
 import getRecords from '@salesforce/apex/AccountSummaryController.getRecords';
+import registerInquiryOpened from '@salesforce/apex/AccountSummaryController.registerInquiryOpened';
 
 const HOVER_DELAY_MS = 500;
 const HIDE_DELAY_MS = 200;
@@ -39,6 +40,7 @@ export default class AccountSummaryHorizontal extends LightningElement {
     wiredSummaryResult;
     isExpanded = false;
     hasInitialExpandedState = false;
+    hasRegisteredOpen = false;
 
     showPopover = false;
     popoverStyle = '';
@@ -181,7 +183,17 @@ export default class AccountSummaryHorizontal extends LightningElement {
         this.isExpanded = !this.isExpanded;
         if (!this.isExpanded) {
             this.closePopover(false);
+            return;
         }
+        this.registerOpen();
+    }
+
+    registerOpen() {
+        if (this.hasRegisteredOpen || this.objectApiName !== INQUIRY_OBJECT || !this.recordId) {
+            return;
+        }
+        this.hasRegisteredOpen = true;
+        registerInquiryOpened({ recordId: this.recordId, hasOngoingActivity: this.hasOngoingActivity }).catch(() => {});
     }
 
     /* SUMMARY TEXT */
