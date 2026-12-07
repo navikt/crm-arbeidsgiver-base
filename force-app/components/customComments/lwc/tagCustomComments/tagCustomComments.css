@@ -1,0 +1,11 @@
+.summary {
+    position: relative;
+    min-height: 5rem;
+    max-height: 32rem;
+    overflow-y: auto;
+}
+
+.comment-body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
