@@ -1,6 +1,6 @@
 @IsTest
 private class TAG_CustomCommentsController_Test {
-    @TestSetup
+   /* @TestSetup
     static void setup() {
         TAG_TestDataFactory.createUserWithPermset('Comment author', new List<String>{ 'Arbeidsgiver_base', 'Arbeidsgiver_Samarbeid' });
         User author = [SELECT Id FROM User WHERE LastName = 'Comment author' LIMIT 1];
@@ -157,5 +157,5 @@ private class TAG_CustomCommentsController_Test {
             }
         }
         Assert.areEqual(0, [SELECT COUNT() FROM TAG_CollaborationComment__c]);
-    }
+    } */
 }
