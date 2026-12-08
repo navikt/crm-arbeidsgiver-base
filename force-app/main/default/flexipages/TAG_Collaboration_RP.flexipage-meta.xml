@@ -55,6 +55,16 @@
                 <identifier>RecordTAG_Contact_cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.TAG_ResultExplore__c</fieldItem>
+                <identifier>RecordTAG_ResultExplore_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-28e8391b-b546-43bc-a2ec-c4341e606f2a</name>
         <type>Facet</type>
     </flexiPageRegions>
@@ -179,16 +189,6 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>readonly</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.TAG_ResultExplore__c</fieldItem>
-                <identifier>RecordTAG_ResultExplore_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
