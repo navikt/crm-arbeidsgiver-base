@@ -2,7 +2,7 @@
 private class TAG_CustomCommentsController_Test {
     @TestSetup
     static void setup() {
-        TAG_TestDataFactory.createUserWithPermset('Comment author', 'Arbeidsgiver_Samarbeid');
+        TAG_TestDataFactory.createUserWithPermset('Comment author', new List<String>{ 'Arbeidsgiver_base', 'Arbeidsgiver_Samarbeid' });
         User author = [SELECT Id FROM User WHERE LastName = 'Comment author' LIMIT 1];
         PermissionSet commentPermissions = new PermissionSet(
             Name = 'CustomCommentsTest',
