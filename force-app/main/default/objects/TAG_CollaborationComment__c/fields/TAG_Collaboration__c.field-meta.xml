@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TAG_Collaboration__c</fullName>
+    <label>Collaboration</label>
+    <referenceTo>Collaboration__c</referenceTo>
+    <relationshipLabel>Comments</relationshipLabel>
+    <relationshipName>TAG_Comments</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>
