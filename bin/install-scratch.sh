@@ -94,6 +94,7 @@ assignPermission() {
     --name Arbeidsgiver_Beta_app \
     --name Arbeidsgiver_Kandidatutfall \
     --name Arbeidsgiver_Henvendelser \
+    --name Arbeidsgiver_Samarbeid \
     || { error $? '"sf org assign permset" command failed.'; }
 }
 
@@ -236,9 +237,9 @@ elif [[ -z $npm_config_package_key ]] && [[ -z $npm_config_step ]] && [[ -z $npm
     info
 fi
 
-sf plugins inspect @dxatscale/sfpowerscripts >/dev/null 2>&1 || { 
-    echo >&2 "\"@dxatscale/sfpowerscripts\" is required, but it's not installed."
-    echo "Run \"sf plugins install @dxatscale/sfpowerscripts\" to install it."
+sf plugins inspect @flxbl-io/sfp >/dev/null 2>&1 || {
+    echo >&2 "\"@flxbl-io/sfp\" is required, but it's not installed."
+    echo "Run \"sf plugins install @flxbl-io/sfp\" to install it."
     echo ""
     echo "Aborting...."
     echo ""

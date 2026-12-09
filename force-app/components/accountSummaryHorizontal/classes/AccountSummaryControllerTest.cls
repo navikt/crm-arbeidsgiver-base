@@ -304,4 +304,51 @@ private class AccountSummaryControllerTest {
         );
         Assert.areEqual('A', AccountSummaryService.groupLabels(new List<String>{ 'A' }), 'Single label');
     }
+
+    @isTest
+    static void shouldRegisterInquiryOpenedOnlyOncePerInquiry() {
+        List<EmployerInquiry__c> inquiries = [SELECT Id FROM EmployerInquiry__c ORDER BY CreatedDate LIMIT 2];
+        User secondUser = TAG_TestDataFactory.createStandardUser('SUMMARY SECOND USER');
+
+        Test.startTest();
+        System.runAs(getUser()) {
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id, true);
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id, false);
+            AccountSummaryController.registerInquiryOpened(inquiries[1].Id, false);
+        }
+        System.runAs(secondUser) {
+            AccountSummaryController.registerInquiryOpened(inquiries[0].Id, false);
+        }
+        Test.stopTest();
+
+        Map<String, InAppFeedback__c> feedbackByInquiry = new Map<String, InAppFeedback__c>();
+        for (InAppFeedback__c record : [
+            SELECT ComponentName__c, Page__c, Question__c, VoteKey__c
+            FROM InAppFeedback__c
+        ]) {
+            feedbackByInquiry.put(record.VoteKey__c, record);
+            Assert.areEqual(AccountSummaryController.FEEDBACK_COMPONENT_NAME, record.ComponentName__c, 'Component');
+            Assert.areEqual('EmployerInquiry__c', record.Page__c, 'Page');
+        }
+        Assert.areEqual(2, feedbackByInquiry.size(), 'One record per inquiry');
+        Assert.areEqual(
+            AccountSummaryController.FEEDBACK_STATUS_ACTIVE,
+            feedbackByInquiry.get(String.valueOf(inquiries[0].Id)).Question__c,
+            'Status from first open is kept'
+        );
+        Assert.areEqual(
+            AccountSummaryController.FEEDBACK_STATUS_CALM,
+            feedbackByInquiry.get(String.valueOf(inquiries[1].Id)).Question__c,
+            'No ongoing activity status'
+        );
+    }
+
+    @isTest
+    static void shouldNotRegisterOpenedForOtherRecords() {
+        System.runAs(getUser()) {
+            AccountSummaryController.registerInquiryOpened(getAccount().Id, true);
+            AccountSummaryController.registerInquiryOpened(null, true);
+        }
+        Assert.areEqual(0, [SELECT COUNT() FROM InAppFeedback__c], 'Only inquiries are registered');
+    }
 }
