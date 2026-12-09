@@ -4,19 +4,11 @@
         <application>TAG_Arbeidsgiver_beta</application>
         <visible>true</visible>
     </applicationVisibilities>
-    <classAccesses>
-        <apexClass>TAG_FeedbackHandler</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
     <customPermissions>
         <enabled>true</enabled>
-        <name>Arbeidsgiver_Se_sp_rsm_l_fra_In_App_Feedback</name>
+        <name>POAG_Pilot</name>
     </customPermissions>
-    <description>Tilgang til Arbeidsgiver Beta appen</description>
+    <description>Tilgang til Arbeidsgiver Beta appen og POAG_Pilot custom permission</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Arbeidsgiver - Beta app</label>
-    <tabSettings>
-        <tab>TAG_PipelineProcessDashboard</tab>
-        <visibility>Available</visibility>
-    </tabSettings>
 </PermissionSet>
