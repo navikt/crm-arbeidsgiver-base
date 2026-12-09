@@ -43,6 +43,7 @@ public with sharing class TAG_ActivityTriggerHelper {
             taskEmpActEv.LastModifiedById__c = task.LastModifiedById;
             taskEmpActEv.LastModifiedDate__c = task.LastModifiedDate;
             taskEmpActEv.OwnerId__c = task.OwnerId;
+            taskEmpActEv.OwnerNavIdent__c = task.TAG_OwnerNavIdent__c;
             taskEmpActEv.Priority__c = task.Priority;
             taskEmpActEv.RecordTypeId__c = task.RecordTypeId;
             taskEmpActEv.RecordTypeName__c = task.RecordTypeName__c;
@@ -105,6 +106,7 @@ public with sharing class TAG_ActivityTriggerHelper {
             eventEmpActEv.LastModifiedById__c = event.LastModifiedById;
             eventEmpActEv.LastModifiedDate__c = event.LastModifiedDate;
             eventEmpActEv.OwnerId__c = event.OwnerId;
+            eventEmpActEv.OwnerNavIdent__c = event.TAG_OwnerNavIdent__c;
             eventEmpActEv.RecordTypeId__c = event.RecordTypeId;
             eventEmpActEv.RecordTypeName__c = event.RecordTypeName__c;
             eventEmpActEv.Region__c = event.CRM_Region__c;

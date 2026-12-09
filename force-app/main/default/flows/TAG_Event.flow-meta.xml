@@ -454,6 +454,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>OwnerNavIdent__c</field>
+            <value>
+                <elementReference>$Record.TAG_OwnerNavIdent__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>RecordTypeId__c</field>
             <value>
                 <elementReference>$Record.RecordTypeId</elementReference>

@@ -105,6 +105,21 @@
                 <default>false</default>
                 <label>Ungdomsløftet</label>
             </value>
+            <value>
+                <fullName>Forankring og kartlegging</fullName>
+                <default>false</default>
+                <label>Forankring og kartlegging</label>
+            </value>
+            <value>
+                <fullName>Samarbeid</fullName>
+                <default>false</default>
+                <label>Samarbeid</label>
+            </value>
+            <value>
+                <fullName>Oppfølging etter samarbeid</fullName>
+                <default>false</default>
+                <label>Oppfølging etter samarbeid</label>
+            </value>
         </valueSetDefinition>
         <valueSettings>
             <controllingFieldValue>Rekruttere og inkludere</controllingFieldValue>

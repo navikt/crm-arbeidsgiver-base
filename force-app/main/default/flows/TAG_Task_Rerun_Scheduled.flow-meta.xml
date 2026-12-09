@@ -164,6 +164,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>OwnerNavIdent__c</field>
+            <value>
+                <elementReference>$Record.TAG_OwnerNavIdent__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Priority__c</field>
             <value>
                 <elementReference>$Record.Priority</elementReference>
@@ -273,13 +279,15 @@
         </filters>
         <object>Task</object>
         <schedule>
+            <dayOfMonthToRun>0</dayOfMonthToRun>
             <frequency>Once</frequency>
+            <frequencyNumber>0</frequencyNumber>
             <startDate>2025-03-17</startDate>
             <startTime>20:45:00.000Z</startTime>
         </schedule>
         <triggerType>Scheduled</triggerType>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <variables>
         <name>EventType</name>
         <dataType>String</dataType>
