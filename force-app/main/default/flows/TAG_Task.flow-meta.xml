@@ -786,6 +786,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>IATheme__c</field>
+            <value>
+                <stringValue>IA-Samarbeid</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>TAG_ActivityType__c</field>
             <value>
                 <stringValue>Forebygge sykefravær og redusere frafall</stringValue>
@@ -813,12 +819,6 @@
             <field>TAG_IsIAPriority__c</field>
             <value>
                 <booleanValue>true</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>TAG_service__c</field>
-            <value>
-                <elementReference>$Record.IATheme__c</elementReference>
             </value>
         </inputAssignments>
         <inputReference>$Record</inputReference>
