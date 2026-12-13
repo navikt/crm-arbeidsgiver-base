@@ -1,0 +1,83 @@
+<template>
+    <lightning-card title="Kommentarer" icon-name="standard:feed">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Oppdater kommentarer"
+            title="Oppdater kommentarer"
+            disabled={refreshDisabled}
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={missingRecord}>
+                <p class="slds-p-bottom_medium">Åpne en Collaboration-post for å se og legge til kommentarer.</p>
+            </template>
+            <lightning-textarea
+                label="Skriv en kommentar"
+                value={draft}
+                max-length="4000"
+                required
+                disabled={composerDisabled}
+                onchange={handleChange}
+            ></lightning-textarea>
+            <div class="slds-m-vertical_small slds-text-align_right">
+                <lightning-button
+                    label="Legg til kommentar"
+                    variant="brand"
+                    disabled={postDisabled}
+                    onclick={handlePost}
+                ></lightning-button>
+            </div>
+            <template lwc:if={saveError}>
+                <p role="alert" class="slds-text-color_error slds-m-bottom_small">{saveError}</p>
+            </template>
+            <section aria-label="Comment summary" aria-busy={busy} class="summary slds-box slds-m-bottom_medium">
+                <template lwc:if={busy}>
+                    <lightning-spinner alternative-text="Loading comments" size="small"></lightning-spinner>
+                </template>
+                <template lwc:if={loadError}>
+                    <p role="alert" class="slds-text-color_error slds-m-bottom_small">{loadError}</p>
+                </template>
+                <template lwc:if={showEmpty}>
+                    <p>Ingen kommentarer ennå. Vær den første til å kommentere.</p>
+                </template>
+                <ul class="slds-feed__list">
+                    <template for:each={comments} for:item="comment">
+                        <li key={comment.Id} class="slds-feed__item slds-border_bottom">
+                            <article class="slds-media">
+                                <div class="slds-media__figure">
+                                    <lightning-avatar
+                                        fallback-icon-name="standard:avatar"
+                                        alternative-text={comment.CreatedBy.Name}
+                                        size="small"
+                                    ></lightning-avatar>
+                                </div>
+                                <div class="slds-media__body">
+                                    <p class="slds-text-title_bold">{comment.CreatedBy.Name}</p>
+                                    <lightning-formatted-date-time
+                                        value={comment.CreatedDate}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit"
+                                        hour="2-digit"
+                                        minute="2-digit"
+                                    ></lightning-formatted-date-time>
+                                    <p class="comment-body slds-m-top_small">{comment.TAG_Body__c}</p>
+                                </div>
+                            </article>
+                        </li>
+                    </template>
+                </ul>
+                <template lwc:if={hasMore}>
+                    <div class="slds-m-top_small slds-text-align_center">
+                        <lightning-button
+                            label="Last eldre kommentarer"
+                            disabled={busy}
+                            onclick={handleLoadMore}
+                        ></lightning-button>
+                    </div>
+                </template>
+            </section>
+        </div>
+    </lightning-card>
+</template>
