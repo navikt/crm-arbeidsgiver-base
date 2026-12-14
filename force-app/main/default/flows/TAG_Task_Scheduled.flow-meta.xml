@@ -82,9 +82,9 @@
         </filters>
         <filters>
             <field>TAG_ActivityType__c</field>
-            <operator>IsNull</operator>
+            <operator>EqualTo</operator>
             <value>
-                <booleanValue>false</booleanValue>
+                <stringValue>Forebygge sykefravær og redusere frafall</stringValue>
             </value>
         </filters>
         <object>Task</object>
@@ -92,7 +92,7 @@
             <dayOfMonthToRun>0</dayOfMonthToRun>
             <frequency>Once</frequency>
             <frequencyNumber>0</frequencyNumber>
-            <startDate>2026-12-13</startDate>
+            <startDate>2026-12-14</startDate>
             <startTime>19:15:00.000Z</startTime>
         </schedule>
         <triggerType>Scheduled</triggerType>
