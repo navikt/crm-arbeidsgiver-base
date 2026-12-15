@@ -243,15 +243,21 @@
         <layout>Account-TAG Virksomhet</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Contact-TAG Contact Layout</layout>
-    </layoutAssignments>
-    <layoutAssignments>
         <layout>Account-TAG Virksomhet</layout>
         <recordType>Account.Employer</recordType>
     </layoutAssignments>
     <layoutAssignments>
+        <layout>Contact-TAG Contact Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Contract__c-Contract Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Contract__c-Contract Layout</layout>
+        <recordType>Contract__c.MeasureAgreement</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
         <layout>CustomOpportunity__c-Inclusion Page Layout</layout>
-        <recordType>CustomOpportunity__c.Inclusion</recordType>
     </layoutAssignments>
     <layoutAssignments>
         <layout>CustomOpportunity__c-Inclusive Employment Page Layout</layout>
@@ -261,7 +267,40 @@
         <layout>Event-TAG Event Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
+        <layout>Event-TAG IA Event Layout</layout>
+        <recordType>Event.IA_event</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Event-TAG Event Layout</layout>
+        <recordType>Event.ArbeidsgiverEvent</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>NavTask__c-AG NAV Task Layout</layout>
+        <recordType>NavTask__c.Employer</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>NavUnit__c-TAG NAV Unit Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>TAG_Announcement__c-TAG Announcement Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>TAG_Announcement__c-TAG Announcement Layout</layout>
+        <recordType>TAG_Announcement__c.News</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Task-TAG IA Task Layout</layout>
+        <recordType>Task.IA_task</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
         <layout>Task-TAG Task Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Task-TAG Task Layout</layout>
+        <recordType>Task.ArbeidsgiverTask</recordType>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Workfare__c-Workfare Layout</layout>
     </layoutAssignments>
     <recordTypeVisibilities>
         <default>false</default>
