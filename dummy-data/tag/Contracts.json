@@ -1,0 +1,19 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Contract__c",
+                "referenceId": "ContractRef1"
+            },
+            "RecordTypeId": "$R{RecordType.Contract__c.EmployerAgreement}",
+            "TAG_Account__c": "@AccountRef17",
+            "TAG_Contact__c": "@ContactRef1",
+            "TAG_Category__c": "Markedssamarbeid",
+            "TAG_Status__c": "Utkast",
+            "TAG_StartDate__c": "2026-09-01",
+            "TAG_EndDate__c": "2027-08-31",
+            "TAG_Description__c": "Samarbeid om rekruttering og inkludering ved Finstadtunet.",
+            "TAG_ExternalURL__c": "https://www.nav.no"
+        }
+    ]
+}

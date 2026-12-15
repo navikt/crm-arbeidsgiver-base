@@ -1,0 +1,117 @@
+{
+    "records": [
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef1"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-001",
+            "Type__c": "ARBEIDSTRENING",
+            "Status__c": "GJENNOMFØRES",
+            "StartDate__c": "2026-09-01",
+            "EndDate__c": "2027-02-28",
+            "EmployerContactName__c": "Berit Hansen",
+            "EmployerContactPhone__c": "12345667"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef2"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-002",
+            "Type__c": "MIDLERTIDIG_LONNSTILSKUDD",
+            "Status__c": "GJENNOMFØRES",
+            "StartDate__c": "2026-08-01",
+            "EndDate__c": "2027-07-31"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef3"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-003",
+            "Type__c": "MENTOR",
+            "Status__c": "GJENNOMFØRES",
+            "StartDate__c": "2026-10-01",
+            "EndDate__c": "2027-03-31",
+            "MentorName__c": "Ola Larsen"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef4"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-004",
+            "Type__c": "VARIG_LONNSTILSKUDD",
+            "Status__c": "GJENNOMFØRES",
+            "StartDate__c": "2026-03-01",
+            "EndDate__c": "2027-12-31"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef5"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-005",
+            "Type__c": "ARBEIDSTRENING",
+            "Status__c": "KLAR_FOR_OPPSTART",
+            "StartDate__c": "2027-01-04",
+            "EndDate__c": "2027-06-30"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef6"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-006",
+            "Type__c": "INKLUDERINGSTILSKUDD",
+            "Status__c": "MANGLER_GODKJENNING",
+            "StartDate__c": "2027-01-15",
+            "EndDate__c": "2027-07-15"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef7"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-007",
+            "Type__c": "ARBEIDSTRENING",
+            "Status__c": "AVSLUTTET",
+            "StartDate__c": "2026-02-01",
+            "EndDate__c": "2026-07-31"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef8"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-008",
+            "Type__c": "MIDLERTIDIG_LONNSTILSKUDD",
+            "Status__c": "AVSLUTTET",
+            "StartDate__c": "2025-08-01",
+            "EndDate__c": "2026-05-31"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef9"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-009",
+            "Type__c": "SOMMERJOBB",
+            "Status__c": "AVSLUTTET",
+            "StartDate__c": "2026-06-15",
+            "EndDate__c": "2026-08-15"
+        },
+        {
+            "attributes": {"type": "Workfare__c", "referenceId": "WorkfareRef10"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "OrganizationNumber__c": "960507884",
+            "Name": "FINSTAD-010",
+            "Type__c": "ARBEIDSTRENING",
+            "Status__c": "AVBRUTT",
+            "StartDate__c": "2026-01-05",
+            "EndDate__c": "2026-03-01"
+        }
+    ]
+}

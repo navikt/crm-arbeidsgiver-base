@@ -173,6 +173,16 @@ insertingTestData() {
     done
     echo ""
 
+    echo "Preparing Contract test data..."
+    for p in $(jq '.result.records[] | select(.SobjectType=="Contract__c") | .DeveloperName' dummy-data/temp/RecordTypes.json);
+    do
+        minTest=$(sed -e 's/^"//' -e 's/"$//' <<<"$p");
+        replace="\$R{RecordType.Contract__c.$minTest}"
+        replacewith=$(sed -e 's/^"//' -e 's/"$//' <<<"$(jq '.result.records[] | select(.SobjectType=="Contract__c" and .DeveloperName=="'$minTest'") | .Id' dummy-data/temp/RecordTypes.json)");
+        sed -i "" "s/$replace/$replacewith/g" "dummy-data/temp/tag/Contracts.json"
+    done
+    echo ""
+
     echo "Tag test data prepared..."
     echo ""
 
