@@ -220,8 +220,12 @@ insertingTestData() {
     echo ""
 }
 
-runPostInstallScripts() {
-    sf apex run --file ./scripts/setQueueIdOnNavUnit.apex || { error $? '"sf apex run" failed for "setQueueIdOnNavUnit.apex".'; }
+
+
+runPostInstallScripts() {    
+    sf apex run --file ./scripts/post_install/setQueueIdOnNavUnit.apex || { error $? '"sf apex run" failed for "setQueueIdOnNavUnit.apex".'; }
+    sf apex run --file ./scripts/post_install/createTestUser.apex || { error $? '"sf apex run" failed for "createTestUser.apex".'; }    
+    sf data update record --sobject Translation --where "Language='no'" --values "IsActive=true" || { error $? '"sf data update record" failed for Translation.'; }  
 }
 
 openOrg() {
@@ -295,7 +299,7 @@ operationNames=(
     "Deploying/Pushing metadata"
     "Assigning permissions"
     "Inserting test data"
-    #"Running post install scripts"
+    "Running post install scripts"
     #"Publishing arbeidsgiver-dialog site"
     "Opening org"
 )
