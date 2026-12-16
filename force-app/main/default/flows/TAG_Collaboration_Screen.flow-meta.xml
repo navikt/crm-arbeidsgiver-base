@@ -195,10 +195,11 @@
     <formulas>
         <name>TypeFormula</name>
         <dataType>String</dataType>
-        <expression>CASE({!employerInquiryClosedReason}, 
-  &apos;Utforsker samarbeid videre / oppfølging planlagt&apos;, &apos;Utforsker samarbeid/relasjonsbygging&apos;,
-     &apos;Starter tiltakssamarbeid&apos;, &apos;Tiltaksamarbeid&apos;,
-         &apos;Rekrutteringssamarbeid&apos;
+        <expression>CASE({!employerInquiryClosedReason},
+     &apos;Starter tiltakssamarbeid&apos;, &apos;Tiltakssamarbeid&apos;,
+       &apos;Skal ansette med bistand fra Nav - direktemeldt stilling/reservert oppdrag (i Rekrutteringsbistand)&apos;, &apos;Rekrutteringssamarbeid&apos;,
+          &apos;Rekrutteringshjelp - oppfølging av eksisterende stilling (fra arbeidsplassen.no)&apos;, &apos;Rekrutteringssamarbeid&apos;,
+             &apos;Utforsker samarbeid/relasjonsbygging&apos;
 )</expression>
     </formulas>
     <interviewLabel>TAG Collaboration Screen {!$Flow.CurrentDateTime}</interviewLabel>
@@ -740,12 +741,6 @@
                         </value>
                     </inputParameters>
                     <inputParameters>
-                        <name>required</name>
-                        <value>
-                            <booleanValue>true</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
                         <name>recordId</name>
                         <value>
                             <elementReference>employerInquiryId</elementReference>
@@ -871,5 +866,8 @@
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <value>
+            <stringValue>Rekruttere og inkludere</stringValue>
+        </value>
     </variables>
 </Flow>
