@@ -1,0 +1,128 @@
+{
+    "records": [
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef1"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "JobPosting__c": "@JobPosting__cRef7",
+            "Title__c": "Salgskonsulent",
+            "Category__c": "STILLING",
+            "Type__c": "Stillingsoppdrag",
+            "Result__c": "FATT_JOBBEN",
+            "EngagementType__c": "Fast",
+            "Extent__c": "Heltid",
+            "Source__c": "Arbeidsplassen.no",
+            "TimeRegistered__c": "2026-11-18T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef2"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "JobPosting__c": "@JobPosting__cRef7",
+            "Title__c": "Salgskonsulent",
+            "Category__c": "STILLING",
+            "Type__c": "Stillingsoppdrag",
+            "Result__c": "PRESENTERT",
+            "EngagementType__c": "Fast",
+            "Extent__c": "Heltid",
+            "Source__c": "Arbeidsplassen.no",
+            "TimeRegistered__c": "2026-11-10T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef3"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "JobPosting__c": "@JobPosting__cRef7",
+            "Title__c": "Salgskonsulent",
+            "Category__c": "STILLING",
+            "Type__c": "Stillingsoppdrag",
+            "Result__c": "IKKE_PRESENTERT",
+            "EngagementType__c": "Fast",
+            "Extent__c": "Heltid",
+            "Source__c": "Arbeidsplassen.no",
+            "TimeRegistered__c": "2026-10-20T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef4"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "Title__c": "Helsefagarbeider",
+            "Category__c": "FORMIDLING",
+            "Type__c": "Etterregistrering",
+            "Result__c": "FATT_JOBBEN",
+            "EngagementType__c": "Fast",
+            "Extent__c": "Heltid",
+            "TimeRegistered__c": "2026-09-15T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef5"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "Title__c": "Pleiemedarbeider",
+            "Category__c": "FORMIDLING",
+            "Type__c": "Etterregistrering",
+            "Result__c": "FATT_JOBBEN",
+            "EngagementType__c": "Vikariat",
+            "Extent__c": "Deltid",
+            "TimeRegistered__c": "2026-08-12T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef6"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "Title__c": "Aktivitetsmedarbeider",
+            "Category__c": "STILLING",
+            "Type__c": "Stillingsoppdrag",
+            "Result__c": "PRESENTERT",
+            "EngagementType__c": "Vikariat",
+            "Extent__c": "Deltid",
+            "TimeRegistered__c": "2026-07-08T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef7"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "Title__c": "Assistent på sykehjem",
+            "Category__c": "JOBBMESSE",
+            "Type__c": "Jobbmesse",
+            "Result__c": "PRESENTERT",
+            "Extent__c": "Deltid",
+            "TimeRegistered__c": "2026-05-20T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef8"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "Title__c": "Kjøkkenmedarbeider",
+            "Category__c": "REKRUTTERINGSTREFF_FORMIDLING",
+            "Result__c": "FATT_JOBBEN",
+            "EngagementType__c": "Fast",
+            "Extent__c": "Deltid",
+            "TimeRegistered__c": "2026-04-14T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef9"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "Title__c": "Renholdsmedarbeider",
+            "Category__c": "FORMIDLING",
+            "Type__c": "Etterregistrering",
+            "Result__c": "FATT_JOBBEN",
+            "EngagementType__c": "Fast",
+            "Extent__c": "Heltid",
+            "TimeRegistered__c": "2026-02-17T12:00:00.000+0000"
+        },
+        {
+            "attributes": {"type": "CandidateOutcome__c", "referenceId": "CandidateOutcomeRef10"},
+            "Account__c": "@AccountRef17",
+            "NavUnit__c": "@NavUnit__cRef1",
+            "Title__c": "Helsefagarbeider",
+            "Category__c": "STILLING",
+            "Type__c": "Stillingsoppdrag",
+            "Result__c": "PRESENTERT",
+            "EngagementType__c": "Fast",
+            "Extent__c": "Heltid",
+            "TimeRegistered__c": "2025-12-16T12:00:00.000+0000"
+        }
+    ]
+}

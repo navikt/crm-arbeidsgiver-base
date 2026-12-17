@@ -196,6 +196,16 @@ insertingTestData() {
     done
     echo ""
 
+    echo "Preparing Contract test data..."
+    for p in $(jq '.result.records[] | select(.SobjectType=="Contract__c") | .DeveloperName' dummy-data/temp/RecordTypes.json);
+    do
+        minTest=$(sed -e 's/^"//' -e 's/"$//' <<<"$p");
+        replace="\$R{RecordType.Contract__c.$minTest}"
+        replacewith=$(sed -e 's/^"//' -e 's/"$//' <<<"$(jq '.result.records[] | select(.SobjectType=="Contract__c" and .DeveloperName=="'$minTest'") | .Id' dummy-data/temp/RecordTypes.json)");
+        sed -i "" "s/$replace/$replacewith/g" "dummy-data/temp/tag/Contracts.json"
+    done
+    echo ""
+
     echo "Tag test data prepared..."
     echo ""
 
@@ -210,8 +220,12 @@ insertingTestData() {
     echo ""
 }
 
-runPostInstallScripts() {
-    sf apex run --file ./scripts/setQueueIdOnNavUnit.apex || { error $? '"sf apex run" failed for "setQueueIdOnNavUnit.apex".'; }
+
+
+runPostInstallScripts() {    
+    sf apex run --file ./scripts/post_install/setQueueIdOnNavUnit.apex || { error $? '"sf apex run" failed for "setQueueIdOnNavUnit.apex".'; }
+    sf apex run --file ./scripts/post_install/createTestUser.apex || { error $? '"sf apex run" failed for "createTestUser.apex".'; }    
+    sf data update record --sobject Translation --where "Language='no'" --values "IsActive=true" || { error $? '"sf data update record" failed for Translation.'; }  
 }
 
 openOrg() {
@@ -285,7 +299,7 @@ operationNames=(
     "Deploying/Pushing metadata"
     "Assigning permissions"
     "Inserting test data"
-    #"Running post install scripts"
+    "Running post install scripts"
     #"Publishing arbeidsgiver-dialog site"
     "Opening org"
 )

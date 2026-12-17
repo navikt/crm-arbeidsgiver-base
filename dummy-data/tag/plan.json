@@ -1,7 +1,7 @@
 [
     {
         "sobject": "NavUnit__c",
-        "saveRefs": false,
+        "saveRefs": true,
         "resolveRefs": true,
         "files": ["NavUnits.json"]
     },
@@ -13,7 +13,7 @@
     },
     {
         "sobject": "Contact",
-        "saveRefs": false,
+        "saveRefs": true,
         "resolveRefs": true,
         "files": ["Contacts.json"]
     },
@@ -37,7 +37,7 @@
     },
     {
         "sobject": "JobPosting__c",
-        "saveRefs": false,
+        "saveRefs": true,
         "resolveRefs": true,
         "files": ["JobPostings.json"]
     },
@@ -52,5 +52,35 @@
         "saveRefs": false,
         "resolveRefs": true,
         "files": ["IACooperations.json"]
+    },
+    {
+        "sobject": "Workfare__c",
+        "saveRefs": false,
+        "resolveRefs": true,
+        "files": ["Workfare.json"]
+    },
+    {
+        "sobject": "CandidateOutcome__c",
+        "saveRefs": false,
+        "resolveRefs": true,
+        "files": ["CandidateOutcome.json"]
+    },
+    {
+        "sobject": "Contract__c",
+        "saveRefs": false,
+        "resolveRefs": true,
+        "files": ["Contracts.json"]
+    },
+    {
+        "sobject": "Absence__c",
+        "saveRefs": true,
+        "resolveRefs": false,
+        "files": ["AbsenceIndustry.json"]
+    },
+    {
+        "sobject": "Absence__c",
+        "saveRefs": false,
+        "resolveRefs": true,
+        "files": ["Absence.json"]
     }
 ]
