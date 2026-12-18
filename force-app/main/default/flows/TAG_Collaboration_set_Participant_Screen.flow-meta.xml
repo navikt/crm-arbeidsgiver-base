@@ -112,6 +112,13 @@
                 <elementReference>contactSearchBox.selectedChoiceValues</elementReference>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collaborationParticipantContact.Name</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Contact.Name</elementReference>
+            </value>
+        </assignmentItems>
         <connector>
             <targetReference>Create_Collaboration_Participant</targetReference>
         </connector>
@@ -149,7 +156,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Set_participant_contact_Id</targetReference>
+                <targetReference>Get_Contact</targetReference>
             </connector>
             <label>Existing contact was selected</label>
         </rules>
@@ -183,6 +190,30 @@
             <label>Contact details provided</label>
         </rules>
     </decisions>
+    <dynamicChoiceSets>
+        <name>accountTeamRecordChoice</name>
+        <dataType>String</dataType>
+        <displayField>TAG_UserName__c</displayField>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>accountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>parentAccountId</elementReference>
+            </value>
+        </filters>
+        <object>AccountTeamMember</object>
+        <sortField>LastModifiedDate</sortField>
+        <sortOrder>Desc</sortOrder>
+        <valueField>Id</valueField>
+    </dynamicChoiceSets>
     <dynamicChoiceSets>
         <name>contactRecordChoices</name>
         <dataType>String</dataType>
@@ -242,6 +273,11 @@
     {!input_name}
 )</expression>
     </formulas>
+    <formulas>
+        <name>userName</name>
+        <dataType>String</dataType>
+        <expression>{!accountMemberSearchBox.selectedChoiceLabels}</expression>
+    </formulas>
     <interviewLabel>TAG - Collaboration set Participant Screen {!$Flow.CurrentDateTime}</interviewLabel>
     <label>TAG - Collaboration set Participant Screen</label>
     <processMetadataValues>
@@ -281,6 +317,12 @@
             <field>Contact__c</field>
             <value>
                 <elementReference>collaborationParticipantContact.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>collaborationParticipantContact.Name</elementReference>
             </value>
         </inputAssignments>
         <object>Collaboration_Participant__c</object>
@@ -346,6 +388,27 @@
             <field>TAG_Account__c</field>
         </outputAssignments>
     </recordLookups>
+    <recordLookups>
+        <name>Get_Contact</name>
+        <label>Get Contact</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_participant_contact_Id</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>contactSearchBox.selectedChoiceValues</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <screens>
         <name>Collaboration_Participant</name>
         <label>Collaboration Participant</label>
@@ -358,10 +421,37 @@
             <targetReference>Should_create_contact</targetReference>
         </connector>
         <fields>
+            <name>accountMemberSearchBox</name>
+            <choiceReferences>accountTeamRecordChoice</choiceReferences>
+            <defaultValue>
+                <stringValue>navn</stringValue>
+            </defaultValue>
+            <extensionName>flowruntime:choiceLookup</extensionName>
+            <fieldText>Søk etter deltagere i Nav</fieldText>
+            <fieldType>ComponentChoice</fieldType>
+            <inputParameters>
+                <name>placeholder</name>
+                <value>
+                    <stringValue>navn</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>false</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
             <name>contactSearchBox</name>
             <choiceReferences>contactRecordChoices</choiceReferences>
             <extensionName>flowruntime:choiceLookup</extensionName>
-            <fieldText>Søk etter deltagere</fieldText>
+            <fieldText>Søk etter deltagere i bedriften</fieldText>
             <fieldType>ComponentChoice</fieldType>
             <inputParameters>
                 <name>disabled</name>

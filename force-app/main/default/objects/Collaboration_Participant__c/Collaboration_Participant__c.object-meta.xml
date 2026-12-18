@@ -155,9 +155,8 @@
     <externalSharingModel>ControlledByParent</externalSharingModel>
     <label>Collaboration Participant</label>
     <nameField>
-        <displayFormat>CP-{0000000}</displayFormat>
         <label>Collaboration Participant Name</label>
-        <type>AutoNumber</type>
+        <type>Text</type>
     </nameField>
     <pluralLabel>Collaboration Participants</pluralLabel>
     <searchLayouts></searchLayouts>

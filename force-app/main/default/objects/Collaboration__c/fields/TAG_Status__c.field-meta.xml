@@ -20,9 +20,14 @@
                 <label>Pågående samarbeid</label>
             </value>
             <value>
-                <fullName>Avslutte</fullName>
+                <fullName>Avsluttet samarbeid</fullName>
                 <default>false</default>
-                <label>Avslutte</label>
+                <label>Avsluttet samarbeid</label>
+            </value>
+            <value>
+                <fullName>Ikke resultert i samarbeid</fullName>
+                <default>false</default>
+                <label>Ikke resultert i samarbeid</label>
             </value>
         </valueSetDefinition>
     </valueSet>

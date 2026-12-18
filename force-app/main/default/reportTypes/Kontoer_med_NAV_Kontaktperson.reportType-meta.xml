@@ -870,4 +870,12 @@
         </columns>
         <masterLabel>Account Team</masterLabel>
     </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>TAG_UserName__c</field>
+            <table>Account.AccountTeamMembers</table>
+        </columns>
+        <masterLabel>AccountTeamMember-User</masterLabel>
+    </sections>
 </ReportType>
