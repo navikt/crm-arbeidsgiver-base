@@ -1,62 +1,80 @@
 @IsTest
 private class TAG_CollaborationParticipantsTest {
+    private static final String COLLABORATION_USER_LAST_NAME = 'Collaboration test user';
+
     @TestSetup
     static void createRecords() {
-        Account employer = new Account(Name = 'Employer');
-        Account otherEmployer = new Account(Name = 'Other employer');
-        insert new List<Account>{ employer, otherEmployer };
-        insert new List<Contact>{
-            new Contact(LastName = 'Participant', AccountId = employer.Id),
-            new Contact(LastName = 'External contact', AccountId = otherEmployer.Id)
-        };
-        insert new List<Collaboration__c>{
-            new Collaboration__c(Name = 'Collaboration', TAG_Account__c = employer.Id),
-            new Collaboration__c(Name = 'Another collaboration', TAG_Account__c = employer.Id),
-            new Collaboration__c(Name = 'Other employer collaboration', TAG_Account__c = otherEmployer.Id),
-            new Collaboration__c(Name = 'Without employer')
-        };
+        TAG_TestDataFactory.createUserWithPermset(
+            COLLABORATION_USER_LAST_NAME,
+            new List<String>{ 'Arbeidsgiver_base', 'Arbeidsgiver_Samarbeid' }
+        );
+        System.runAs(getCollaborationUser()) {
+            Account employer = new Account(Name = 'Employer');
+            Account otherEmployer = new Account(Name = 'Other employer');
+            insert as system new List<Account>{ employer, otherEmployer };
+            insert as system new List<Contact>{
+                new Contact(LastName = 'Participant', AccountId = employer.Id),
+                new Contact(LastName = 'External contact', AccountId = otherEmployer.Id)
+            };
+            insert as system new List<Collaboration__c>{
+                new Collaboration__c(Name = 'Collaboration', TAG_Account__c = employer.Id),
+                new Collaboration__c(Name = 'Another collaboration', TAG_Account__c = employer.Id),
+                new Collaboration__c(Name = 'Other employer collaboration', TAG_Account__c = otherEmployer.Id),
+                new Collaboration__c(Name = 'Without employer')
+            };
+        }
+    }
+
+    private static User getCollaborationUser() {
+        return [SELECT Id FROM User WHERE LastName = :COLLABORATION_USER_LAST_NAME WITH SYSTEM_MODE];
     }
 
     @IsTest
     static void addsContactAndRemovesOnlyItsParticipantRecord() {
-        Id collaborationId = [SELECT Id FROM Collaboration__c WHERE Name = 'Collaboration'].Id;
-        Id otherCollaborationId = [SELECT Id FROM Collaboration__c WHERE Name = 'Another collaboration'].Id;
-        Id contactId = [SELECT Id FROM Contact WHERE LastName = 'Participant'].Id;
-        TAG_CollaborationParticipantsController.addParticipant(collaborationId, contactId);
-        List<Collaboration_Participant__c> participants = TAG_CollaborationParticipantsController.getParticipants(
-            collaborationId
-        );
-        Assert.areEqual(1, participants.size());
-        Assert.areEqual('Participant', participants[0].Contact__r.Name);
-        Assert.areEqual('Participant', participants[0].Name);
+        System.runAs(getCollaborationUser()) {
+            Id collaborationId = [SELECT Id FROM Collaboration__c WHERE Name = 'Collaboration'].Id;
+            Id otherCollaborationId = [SELECT Id FROM Collaboration__c WHERE Name = 'Another collaboration'].Id;
+            Id contactId = [SELECT Id FROM Contact WHERE LastName = 'Participant'].Id;
+            TAG_CollaborationParticipantsController.addParticipant(collaborationId, contactId);
+            List<Collaboration_Participant__c> participants = TAG_CollaborationParticipantsController.getParticipants(
+                collaborationId
+            );
+            Assert.areEqual(1, participants.size());
+            Assert.areEqual('Participant', participants[0].Contact__r.Name);
+            Assert.areEqual('Participant', participants[0].Name);
 
-        try {
-            TAG_CollaborationParticipantsController.removeParticipant(otherCollaborationId, participants[0].Id);
-            Assert.fail('Should not remove a participant from another collaboration');
-        } catch (AuraHandledException expected) {
-            Assert.areEqual(1, TAG_CollaborationParticipantsController.getParticipants(collaborationId).size());
+            try {
+                TAG_CollaborationParticipantsController.removeParticipant(otherCollaborationId, participants[0].Id);
+                Assert.fail('Should not remove a participant from another collaboration');
+            } catch (AuraHandledException expected) {
+                Assert.areEqual(1, TAG_CollaborationParticipantsController.getParticipants(collaborationId).size());
+            }
+
+            TAG_CollaborationParticipantsController.removeParticipant(collaborationId, participants[0].Id);
+            Assert.isTrue(TAG_CollaborationParticipantsController.getParticipants(collaborationId).isEmpty());
+            Assert.areEqual(1, [SELECT COUNT() FROM Contact WHERE Id = :contactId]);
         }
-
-        TAG_CollaborationParticipantsController.removeParticipant(collaborationId, participants[0].Id);
-        Assert.isTrue(TAG_CollaborationParticipantsController.getParticipants(collaborationId).isEmpty());
-        Assert.areEqual(1, [SELECT COUNT() FROM Contact WHERE Id = :contactId]);
     }
 
     @IsTest
     static void addsAndRemovesAccountTeamUserWithoutChangingTeamMembership() {
-        Collaboration__c collaboration = [SELECT Id, TAG_Account__c FROM Collaboration__c WHERE Name = 'Collaboration'];
-        Collaboration__c other = [
-            SELECT Id, TAG_Account__c
-            FROM Collaboration__c
-            WHERE Name = 'Other employer collaboration'
-        ];
         User teammate = TAG_TestDataFactory.createStandardUser('Collaboration teammate');
-        System.runAs(new User(Id = UserInfo.getUserId())) {
+        System.runAs(getCollaborationUser()) {
+            Collaboration__c collaboration = [
+                SELECT Id, TAG_Account__c
+                FROM Collaboration__c
+                WHERE Name = 'Collaboration'
+            ];
+            Collaboration__c other = [
+                SELECT Id, TAG_Account__c
+                FROM Collaboration__c
+                WHERE Name = 'Other employer collaboration'
+            ];
             AccountTeamMember teamMember = new AccountTeamMember(
                 AccountId = collaboration.TAG_Account__c,
                 UserId = teammate.Id
             );
-            insert teamMember;
+            insert as system teamMember;
 
             Assert.areEqual(
                 new List<Id>{ teammate.Id },
@@ -102,15 +120,17 @@ private class TAG_CollaborationParticipantsTest {
 
     @IsTest
     static void rejectsCrossAccountContactsMissingAccountsAndDuplicates() {
-        Id collaborationId = [SELECT Id FROM Collaboration__c WHERE Name = 'Collaboration'].Id;
-        Id withoutEmployerId = [SELECT Id FROM Collaboration__c WHERE Name = 'Without employer'].Id;
-        Id contactId = [SELECT Id FROM Contact WHERE LastName = 'Participant'].Id;
-        Id externalContactId = [SELECT Id FROM Contact WHERE LastName = 'External contact'].Id;
+        System.runAs(getCollaborationUser()) {
+            Id collaborationId = [SELECT Id FROM Collaboration__c WHERE Name = 'Collaboration'].Id;
+            Id withoutEmployerId = [SELECT Id FROM Collaboration__c WHERE Name = 'Without employer'].Id;
+            Id contactId = [SELECT Id FROM Contact WHERE LastName = 'Participant'].Id;
+            Id externalContactId = [SELECT Id FROM Contact WHERE LastName = 'External contact'].Id;
 
-        assertParticipantRejected(collaborationId, externalContactId, 0);
-        assertParticipantRejected(withoutEmployerId, contactId, 0);
-        TAG_CollaborationParticipantsController.addParticipant(collaborationId, contactId);
-        assertParticipantRejected(collaborationId, contactId, 1);
+            assertParticipantRejected(collaborationId, externalContactId, 0);
+            assertParticipantRejected(withoutEmployerId, contactId, 0);
+            TAG_CollaborationParticipantsController.addParticipant(collaborationId, contactId);
+            assertParticipantRejected(collaborationId, contactId, 1);
+        }
     }
 
     private static void assertParticipantRejected(Id collaborationId, Id contactId, Integer expectedCount) {
