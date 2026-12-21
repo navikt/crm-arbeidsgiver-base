@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Hvorfor tok du kontakt?</label>
+    <name>WhyDidYouContact__c</name>
+    <picklistValues>
+        <masterLabel>Analyse avdekket gode muligheter for samarbeid</masterLabel>
+        <translation><!-- Analyse avdekket gode muligheter for samarbeid --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Anbefaling fra en markedskontakt</masterLabel>
+        <translation><!-- Anbefaling fra en markedskontakt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Bedriften er prioritert opp av kontoret/fylket mitt</masterLabel>
+        <translation><!-- Bedriften er prioritert opp av kontoret/fylket mitt --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Jeg har en kandidat som vil jobbe for arbeidsgiveren</masterLabel>
+        <translation><!-- Jeg har en kandidat som vil jobbe for arbeidsgiveren --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Kjenner godt til bedriften fra før</masterLabel>
+        <translation><!-- Kjenner godt til bedriften fra før --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

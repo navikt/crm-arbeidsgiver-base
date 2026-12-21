@@ -1,6 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
+        <name>Redirect_to_Fia</name>
+        <label>Redirect to Fia</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>flowruntime:openAPage</actionName>
+        <actionType>lwcComponent</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>pageType</name>
+            <value>
+                <stringValue>WebPage</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>webPageUrl</name>
+            <value>
+                <elementReference>fiaURL</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>flowruntime:openAPage</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>Redirect_to_Fia_from_Account</name>
+        <label>Redirect to Fia from Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>flowruntime:openAPage</actionName>
+        <actionType>lwcComponent</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>pageType</name>
+            <value>
+                <stringValue>WebPage</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>webPageUrl</name>
+            <value>
+                <elementReference>fiaURL</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>flowruntime:openAPage</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
         <name>Toast_Created_Collaboration</name>
         <label>Toast Created Collaboration</label>
         <locationX>0</locationX>
@@ -29,7 +75,7 @@
             <name>message</name>
             <value>
                 <inputConfiguratorMode>Resource</inputConfiguratorMode>
-                <stringValue>Et nytt samarbeidsområde er opprettet</stringValue>
+                <stringValue>Ett nytt samarbeid er opprettet</stringValue>
             </value>
         </inputParameters>
         <nameSegment>c:fcFlowToaster</nameSegment>
@@ -38,6 +84,22 @@
     </actionCalls>
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <choices>
+        <name>Recruitment</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Rekruttere og inkludere&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Rekruttere og inkludere</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Sickleave</name>
+        <choiceText>&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;Forebygge og redusere fravær&lt;/span&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Forebygge og redusere fravær</stringValue>
+        </value>
+    </choices>
     <customProperties>
         <name>ScreenProgressIndicator</name>
         <value>
@@ -45,76 +107,66 @@
         </value>
     </customProperties>
     <decisions>
-        <name>What_closed_reason</name>
-        <label>What closed reason?</label>
+        <name>What_Theme</name>
+        <label>What Theme?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>Create_Collaboration</targetReference>
+            <targetReference>IA_or_Recruitment</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <defaultConnectorLabel>Recruitment</defaultConnectorLabel>
         <rules>
-            <name>Explore_collaboration</name>
+            <name>IA</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Get_Employer_Inquiry.TAG_ClosedReason__c</leftValueReference>
+                <leftValueReference>themeValue</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Utforsker samarbeid videre / oppfølging planlagt</stringValue>
+                    <stringValue>Forebygge og redusere fravær</stringValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Create_Collaboration</targetReference>
+                <targetReference>Redirect_to_Fia</targetReference>
             </connector>
-            <label>Explore collaboration</label>
+            <label>IA</label>
         </rules>
+    </decisions>
+    <decisions>
+        <name>What_Theme_from_Account</name>
+        <label>What Theme from Account?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Recommended_action</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Recruitment from Account</defaultConnectorLabel>
         <rules>
-            <name>Workfare</name>
+            <name>IA_from_Account</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Get_Employer_Inquiry.TAG_ClosedReason__c</leftValueReference>
+                <leftValueReference>IAOrRecruitmentRadioButton</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <stringValue>Starter tiltakssamarbeid</stringValue>
+                    <elementReference>Sickleave</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Create_Collaboration</targetReference>
+                <targetReference>Redirect_to_Fia_from_Account</targetReference>
             </connector>
-            <label>Workfare</label>
-        </rules>
-        <rules>
-            <name>Recruitment_reserved_job_posting</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Employer_Inquiry.TAG_ClosedReason__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Skal ansette med bistand fra Nav - direktemeldt stilling/reservert oppdrag (i Rekrutteringsbistand)</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Create_Collaboration</targetReference>
-            </connector>
-            <label>Recruitment reserved job posting</label>
-        </rules>
-        <rules>
-            <name>Recruitment_assistance</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Get_Employer_Inquiry.TAG_ClosedReason__c</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Rekrutteringshjelp - oppfølging av eksisterende stilling (fra arbeidsplassen.no)</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Create_Collaboration</targetReference>
-            </connector>
-            <label>Recruitment assistance</label>
+            <label>IA from Account</label>
         </rules>
     </decisions>
     <environments>Default</environments>
+    <formulas>
+        <name>fiaURL</name>
+        <dataType>String</dataType>
+        <expression>&apos;https://fia.ansatt.dev.nav.no/virksomhet/&apos; + {!accountOrgNr}</expression>
+    </formulas>
+    <formulas>
+        <name>navUnitFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(ISNULL({!navUnitId}), {!$User.Id}, {!navUnitId})</expression>
+    </formulas>
     <formulas>
         <name>ReminderFormula</name>
         <dataType>DateTime</dataType>
@@ -123,7 +175,7 @@
     <formulas>
         <name>ResultExploreFormula</name>
         <dataType>String</dataType>
-        <expression>CASE({!Get_Employer_Inquiry.TAG_ClosedReason__c}, 
+        <expression>CASE({!employerInquiryClosedReason}, 
   &apos;Utforsker samarbeid videre / oppfølging planlagt&apos;, null,
          &apos;Vi inngår samarbeid&apos;
 )</expression>
@@ -131,7 +183,7 @@
     <formulas>
         <name>StatusFormula</name>
         <dataType>String</dataType>
-        <expression>CASE({!Get_Employer_Inquiry.TAG_ClosedReason__c}, 
+        <expression>CASE({!employerInquiryClosedReason}, 
   &apos;Utforsker samarbeid videre / oppfølging planlagt&apos;, &apos;Utforsker samarbeid/Relasjonsbygging&apos;, 
        &apos;Pågående samarbeid&apos;)</expression>
     </formulas>
@@ -143,11 +195,17 @@
     <formulas>
         <name>TypeFormula</name>
         <dataType>String</dataType>
-        <expression>CASE({!Get_Employer_Inquiry.TAG_ClosedReason__c}, 
-  &apos;Utforsker samarbeid videre / oppfølging planlagt&apos;, &apos;Utforsker samarbeid/relasjonsbygging&apos;,
-     &apos;Starter tiltakssamarbeid&apos;, &apos;Tiltaksamarbeid&apos;,
-         &apos;Rekrutteringssamarbeid&apos;
+        <expression>CASE({!employerInquiryClosedReason},
+     &apos;Starter tiltakssamarbeid&apos;, &apos;Tiltakssamarbeid&apos;,
+       &apos;Skal ansette med bistand fra Nav - direktemeldt stilling/reservert oppdrag (i Rekrutteringsbistand)&apos;, &apos;Rekrutteringssamarbeid&apos;,
+          &apos;Rekrutteringshjelp - oppfølging av eksisterende stilling (fra arbeidsplassen.no)&apos;, &apos;Rekrutteringssamarbeid&apos;,
+             &apos;Utforsker samarbeid/relasjonsbygging&apos;
 )</expression>
+    </formulas>
+    <formulas>
+        <name>WhoIntiatedContact</name>
+        <dataType>String</dataType>
+        <expression>IF({!Get_Employer_Inquiry}, &apos;Arbeidsgiver tok kontakt med Nav&apos;, &apos;Nav tok kontakt med arbeidsgiver&apos;)</expression>
     </formulas>
     <interviewLabel>TAG Collaboration Screen {!$Flow.CurrentDateTime}</interviewLabel>
     <label>TAG Collaboration Screen</label>
@@ -185,9 +243,15 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Stage__c</field>
+            <value>
+                <stringValue>Før</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>TAG_Account__c</field>
             <value>
-                <elementReference>Get_Employer_Inquiry.TAG_Account__r.Id</elementReference>
+                <elementReference>accountId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -205,7 +269,7 @@
         <inputAssignments>
             <field>TAG_EmployerInquiry__c</field>
             <value>
-                <elementReference>Get_Employer_Inquiry.Id</elementReference>
+                <elementReference>employerInquiryId</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -238,9 +302,49 @@
                 <elementReference>TypeFormula</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>WhoInitiatedContact__c</field>
+            <value>
+                <elementReference>WhoIntiatedContact</elementReference>
+            </value>
+        </inputAssignments>
         <object>Collaboration__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>What_Theme</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>accountId</elementReference>
+            </value>
+        </filters>
+        <object>Account</object>
+        <outputAssignments>
+            <assignToReference>accountOrgNr</assignToReference>
+            <field>INT_OrganizationNumber__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>accountId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
     <recordLookups>
         <name>Get_Employer_Inquiry</name>
         <label>Get Employer Inquiry</label>
@@ -248,7 +352,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Recommended_action</targetReference>
+            <targetReference>Get_Account</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -258,10 +362,64 @@
                 <elementReference>recordId</elementReference>
             </value>
         </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>EmployerInquiry__c</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
+        <outputAssignments>
+            <assignToReference>employerInquiryId</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>accountId</assignToReference>
+            <field>TAG_Account__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>employerInquiryClosedReason</assignToReference>
+            <field>TAG_ClosedReason__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>contactId</assignToReference>
+            <field>TAG_Contact__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>navUnitId</assignToReference>
+            <field>TAG_NavUnit__c</field>
+        </outputAssignments>
+        <outputAssignments>
+            <assignToReference>themeValue</assignToReference>
+            <field>TAG_Theme__c</field>
+        </outputAssignments>
     </recordLookups>
+    <screens>
+        <name>IA_or_Recruitment</name>
+        <label>IA or Recruitment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>What_Theme_from_Account</targetReference>
+        </connector>
+        <fields>
+            <name>IAOrRecruitmentRadioButton</name>
+            <choiceReferences>Sickleave</choiceReferences>
+            <choiceReferences>Recruitment</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Hvilket tema gjelder samarbeidet?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
     <screens>
         <name>NavigateToCollaboration</name>
         <label>Navigate To Collaboration</label>
@@ -310,7 +468,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>What_closed_reason</targetReference>
+            <targetReference>Create_Collaboration</targetReference>
         </connector>
         <fields>
             <name>Recommended_action_Section1</name>
@@ -331,7 +489,7 @@
                     <inputParameters>
                         <name>label</name>
                         <value>
-                            <stringValue>Eier av samarbeidsområdet</stringValue>
+                            <stringValue>Eier av samarbeidet</stringValue>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -389,7 +547,7 @@
                     <inputParameters>
                         <name>recordId</name>
                         <value>
-                            <elementReference>Get_Employer_Inquiry.TAG_NavUnit__r.Id</elementReference>
+                            <elementReference>navUnitFormula</elementReference>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -419,6 +577,28 @@
                     <fieldText>Foreløpig plan</fieldText>
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isDisabled>
+                        <booleanValue>true</booleanValue>
+                    </isDisabled>
+                    <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>Date</name>
+                    <dataType>Date</dataType>
+                    <defaultValue>
+                        <elementReference>TodaysDate</elementReference>
+                    </defaultValue>
+                    <fieldText>Dato</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <styleProperties>
                         <verticalAlignment>
@@ -432,7 +612,7 @@
                 <fields>
                     <name>Title</name>
                     <dataType>String</dataType>
-                    <fieldText>Gi samarbeidsområdet ditt en beskrivende tittel</fieldText>
+                    <fieldText>Tittel / Beskrivelse av samarbeidet</fieldText>
                     <fieldType>InputField</fieldType>
                     <helpText>&lt;p&gt;&lt;span style=&quot;font-size: 11.36px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);&quot;&gt;Ikke skriv personopplysninger i dette feltet. Lag en beskrivende tittel for samarbeidet&lt;/span&gt;&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -482,7 +662,7 @@
                     <inputParameters>
                         <name>recordId</name>
                         <value>
-                            <elementReference>Get_Employer_Inquiry.TAG_Contact__r.Id</elementReference>
+                            <elementReference>contactId</elementReference>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -522,7 +702,7 @@
                     <inputParameters>
                         <name>recordId</name>
                         <value>
-                            <elementReference>Get_Employer_Inquiry.TAG_Account__r.Id</elementReference>
+                            <elementReference>accountId</elementReference>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -578,15 +758,9 @@
                         </value>
                     </inputParameters>
                     <inputParameters>
-                        <name>required</name>
-                        <value>
-                            <booleanValue>true</booleanValue>
-                        </value>
-                    </inputParameters>
-                    <inputParameters>
                         <name>recordId</name>
                         <value>
-                            <elementReference>Get_Employer_Inquiry.Id</elementReference>
+                            <elementReference>employerInquiryId</elementReference>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -602,15 +776,18 @@
                     </styleProperties>
                 </fields>
                 <fields>
-                    <name>Date</name>
-                    <dataType>Date</dataType>
+                    <name>Theme</name>
+                    <dataType>String</dataType>
                     <defaultValue>
-                        <elementReference>TodaysDate</elementReference>
+                        <elementReference>themeValue</elementReference>
                     </defaultValue>
-                    <fieldText>Dato</fieldText>
+                    <fieldText>Tema</fieldText>
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-                    <isRequired>true</isRequired>
+                    <isDisabled>
+                        <booleanValue>true</booleanValue>
+                    </isDisabled>
+                    <isRequired>false</isRequired>
                     <styleProperties>
                         <verticalAlignment>
                             <stringValue>top</stringValue>
@@ -639,7 +816,7 @@
                 </width>
             </styleProperties>
         </fields>
-        <nextOrFinishButtonLabel>Opprett samarbeidsområde</nextOrFinishButtonLabel>
+        <nextOrFinishButtonLabel>Opprett samarbeid</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
@@ -652,10 +829,62 @@
     </start>
     <status>Active</status>
     <variables>
+        <name>accountId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>accountOrgNr</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>contactId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>employerInquiryClosedReason</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>employerInquiryId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>navUnitId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
         <name>recordId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>themeValue</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Rekruttere og inkludere</stringValue>
+        </value>
     </variables>
 </Flow>

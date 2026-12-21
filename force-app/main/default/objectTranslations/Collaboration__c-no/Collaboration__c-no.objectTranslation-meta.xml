@@ -31,6 +31,13 @@
         <value>Samarbeidsområder</value>
     </caseValues>
     <gender>Neuter</gender>
+    <layouts>
+        <layout>Collaboration Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
     <nameFieldLabel>Samarbeidsområde</nameFieldLabel>
     <validationRules>
         <errorMessage><!-- Du må bekrefte at teksten er fri for persondata --></errorMessage>

@@ -3,8 +3,12 @@
     <label>Status</label>
     <name>TAG_Status__c</name>
     <picklistValues>
-        <masterLabel>Avslutte</masterLabel>
-        <translation><!-- Avslutte --></translation>
+        <masterLabel>Avsluttet samarbeid</masterLabel>
+        <translation><!-- Avsluttet samarbeid --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Ikke resultert i samarbeid</masterLabel>
+        <translation><!-- Ikke resultert i samarbeid --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>Pågående samarbeid</masterLabel>

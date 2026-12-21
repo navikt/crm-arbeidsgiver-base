@@ -1,0 +1,36 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Collaboration__c",
+                "referenceId": "Collaboration__cRef1"
+            },
+            "Name": "Ønsker tett samarbeid med Nav for å rekruttering fra lokalmiljøet",
+            "TAG_Account__c": "@AccountRef17",
+            "TAG_Contact__c": "@ContactRef1",
+            "TAG_Status__c": "Pågående samarbeid",
+            "TAG_Type__c": "Rekrutteringssamarbeid",
+            "TAG_Date__c": "2026-11-29",
+            "TAG_NoPersonInformation__c": true,
+            "TAG_EmployerInquiry__c": "EmployerInquiry__cRef1",
+            "TAG_NavUnit__c": "@NavUnit__cRef1",
+            "TAG_Description__c": "Arbeidsgiver ønsker å rekruttere mekanikere"
+        },
+        {
+            "attributes": {
+                "type": "Collaboration__c",
+                "referenceId": "Collaborationsf__cRef2"
+            },
+            "Name": "Ønsker å rekruttere medarbeidere fra Nav",
+            "TAG_Account__c": "@AccountRef17",
+            "TAG_Contact__c": "@ContactRef1",
+            "TAG_Status__c": "Utforsker samarbeid/Relasjonsbygging",
+            "TAG_Type__c": "Utforsker samarbeid/Relasjonsbygging",
+            "TAG_Date__c": "2026-10-21",
+            "TAG_NoPersonInformation__c": true,
+            "TAG_EmployerInquiry__c": "EmployerInquiry__cRef1",
+            "TAG_NavUnit__c": "@NavUnit__cRef1",
+            "TAG_Description__c": "Arbeidsgiver ønsker å rekruttere 5 nye ansatte"
+        }
+    ]
+}

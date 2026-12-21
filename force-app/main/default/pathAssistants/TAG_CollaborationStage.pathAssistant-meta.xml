@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Collaboration__c</entityName>
+    <fieldName>Stage__c</fieldName>
+    <masterLabel>Collaboration Stage</masterLabel>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;&lt;strong style=&quot;font-size: 13px;&quot;&gt;Evaluering og oppfølging&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 13px;&quot;&gt;Det skal gjennomføres evaluering ved avslutning av samarbeid. Her kan dere også legge inn eventuelle planlagte oppfølgingsaktiviteter og lignende.&lt;/span&gt;&lt;/p&gt;</info>
+        <picklistValueName>Etter</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;&lt;strong&gt;Forarbeid og vurdering&lt;/strong&gt;&lt;/p&gt;</info>
+        <picklistValueName>Før</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;&lt;strong style=&quot;font-size: 13px;&quot;&gt;Levere tjenester&lt;/strong&gt;&lt;/p&gt;</info>
+        <picklistValueName>Under</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

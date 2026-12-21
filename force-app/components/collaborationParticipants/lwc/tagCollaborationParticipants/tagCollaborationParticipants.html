@@ -1,0 +1,81 @@
+<template>
+    <lightning-card title="Deltakere i samarbeidet" icon-name="standard:contact">
+        <div class="slds-p-horizontal_medium slds-p-bottom_small">
+            <template lwc:if={loadError}>
+                <p class="slds-text-color_error" role="alert">Kunne ikke laste deltakere i samarbeidet.</p>
+            </template>
+            <template lwc:elseif={isLoading}>
+                <div class="slds-is-relative slds-p-vertical_large">
+                    <lightning-spinner alternative-text="Laster deltakere" size="small"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:else>
+                <p lwc:if={actionError} class="slds-text-color_error slds-m-bottom_small" role="alert">{actionError}</p>
+                <div class="participant-groups">
+                    <section aria-label="Deltakere fra bedriften">
+                        <lightning-record-picker
+                            lwc:if={accountId}
+                            label="Deltakere fra bedriften"
+                            placeholder="Søk etter deltakere fra bedriften"
+                            object-api-name="Contact"
+                            filter={contactFilter}
+                            disabled={isSaving}
+                            onchange={handleContactChange}
+                            onerror={handlePickerError}
+                        ></lightning-record-picker>
+                        <h3 lwc:else class="slds-text-title_bold">Deltakere fra bedriften</h3>
+                        <ul lwc:if={companyPills.length} class="slds-list_horizontal slds-wrap slds-m-top_x-small">
+                            <template for:each={companyPills} for:item="pill">
+                                <li key={pill.id} class="slds-m-right_x-small slds-m-bottom_x-small">
+                                    <lightning-pill
+                                        label={pill.label}
+                                        name={pill.id}
+                                        onremove={handleRemove}
+                                    ></lightning-pill>
+                                </li>
+                            </template>
+                        </ul>
+                    </section>
+                    <section aria-label="Deltakere fra Nav">
+                        <template lwc:if={navFilter}>
+                            <lightning-record-picker
+                                label="Deltakere fra Nav"
+                                placeholder="Søk etter deltakere fra Nav"
+                                object-api-name="User"
+                                filter={navFilter}
+                                disabled={isSaving}
+                                onchange={handleNavChange}
+                                onerror={handleNavPickerError}
+                            ></lightning-record-picker>
+                        </template>
+                        <template lwc:else>
+                            <h3 class="slds-text-title_bold">Deltakere fra Nav</h3>
+                            <template lwc:if={accountId}>
+                                <p lwc:if={teamLoadError} class="slds-text-color_error" role="alert">
+                                    Kunne ikke laste inn arbeidsgiverens kontoteam.
+                                </p>
+                                <p lwc:elseif={isTeamLoading}>Laster arbeidsgiverens kontoteam.</p>
+                                <p lwc:else>Ingen deltakere fra Nav i arbeidsgiverens kontoteam.</p>
+                            </template>
+                        </template>
+                        <ul lwc:if={navPills.length} class="slds-list_horizontal slds-wrap slds-m-top_x-small">
+                            <template for:each={navPills} for:item="pill">
+                                <li key={pill.id} class="slds-m-right_x-small slds-m-bottom_x-small">
+                                    <lightning-pill
+                                        label={pill.label}
+                                        name={pill.id}
+                                        onremove={handleRemove}
+                                    ></lightning-pill>
+                                </li>
+                            </template>
+                        </ul>
+                    </section>
+                </div>
+                <p lwc:if={noParticipants} class="slds-m-top_small">Ingen deltakere er lagt til.</p>
+                <p lwc:if={hasNoAccount} class="slds-m-top_small">
+                    Knytt samarbeidet til en arbeidsgiver for å legge til deltakere.
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
