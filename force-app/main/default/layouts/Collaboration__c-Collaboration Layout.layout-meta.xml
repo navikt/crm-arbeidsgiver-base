@@ -79,13 +79,20 @@
         <fields>IsNavEmployee__c</fields>
         <relatedList>Collaboration_Participant__c.Collaboration__c</relatedList>
     </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>DidWeAchieveTheGoals__c</fields>
+        <fields>FollowUpDate__c</fields>
+        <fields>CREATED_DATE</fields>
+        <relatedList>Collaboration_Evaluation__c.Collaboration__c</relatedList>
+    </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
     <showInteractionLogPanel>false</showInteractionLogPanel>
     <showRunAssignmentRulesCheckbox>false</showRunAssignmentRulesCheckbox>
     <showSubmitAndAttachButton>false</showSubmitAndAttachButton>
     <summaryLayout>
-        <masterLabel>00hPw00000Fr2ns</masterLabel>
+        <masterLabel>00hJW00000HAGY1</masterLabel>
         <sizeX>4</sizeX>
         <sizeY>0</sizeY>
         <summaryLayoutStyle>Default</summaryLayoutStyle>
