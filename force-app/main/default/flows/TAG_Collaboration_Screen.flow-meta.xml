@@ -202,6 +202,11 @@
              &apos;Utforsker samarbeid/relasjonsbygging&apos;
 )</expression>
     </formulas>
+    <formulas>
+        <name>WhoIntiatedContact</name>
+        <dataType>String</dataType>
+        <expression>IF({!Get_Employer_Inquiry}, &apos;Arbeidsgiver tok kontakt med Nav&apos;, &apos;Nav tok kontakt med arbeidsgiver&apos;)</expression>
+    </formulas>
     <interviewLabel>TAG Collaboration Screen {!$Flow.CurrentDateTime}</interviewLabel>
     <label>TAG Collaboration Screen</label>
     <processMetadataValues>
@@ -295,6 +300,12 @@
             <field>TAG_Type__c</field>
             <value>
                 <elementReference>TypeFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhoInitiatedContact__c</field>
+            <value>
+                <elementReference>WhoIntiatedContact</elementReference>
             </value>
         </inputAssignments>
         <object>Collaboration__c</object>

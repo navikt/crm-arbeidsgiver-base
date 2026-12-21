@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DidWeAchieveTheGoals__c</fullName>
+    <label>Did We Achieve the Goals?</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Ja</fullName>
+                <default>false</default>
+                <label>Ja</label>
+            </value>
+            <value>
+                <fullName>Nei</fullName>
+                <default>false</default>
+                <label>Nei</label>
+            </value>
+            <value>
+                <fullName>Delvis</fullName>
+                <default>false</default>
+                <label>Delvis</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

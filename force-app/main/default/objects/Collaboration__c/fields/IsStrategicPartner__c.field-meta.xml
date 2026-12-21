@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>IsStrategicPartner__c</fullName>
     <defaultValue>false</defaultValue>
-    <inlineHelpText>Er arbeidsgiveren en strategisk partner?</inlineHelpText>
+    <inlineHelpText>Viser om arbeidsgiveren er en strategisk partner. NB: Dette skal avklares på fylkesnivå, ikke lokalt</inlineHelpText>
     <label>Is Strategic Partner?</label>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>

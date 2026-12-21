@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Hvem initierte kontakten?</label>
+    <name>WhoInitiatedContact__c</name>
+    <picklistValues>
+        <masterLabel>Arbeidsgiver tok kontakt med Nav</masterLabel>
+        <translation><!-- Arbeidsgiver tok kontakt med Nav --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Nav tok kontakt med arbeidsgiver</masterLabel>
+        <translation><!-- Nav tok kontakt med arbeidsgiver --></translation>
+    </picklistValues>
+</CustomFieldTranslation>
