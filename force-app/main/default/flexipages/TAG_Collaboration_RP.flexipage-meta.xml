@@ -105,15 +105,9 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.TAG_Description__c</fieldItem>
-                <identifier>RecordTAG_Description_cField</identifier>
+                <fieldItem>Record.EmployerGoals__c</fieldItem>
+                <identifier>RecordEmployerGoals_cField</identifier>
             </fieldInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentName>flexipage:blankSpace</componentName>
-                <identifier>flexipage_blankSpace</identifier>
-            </componentInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
@@ -121,15 +115,23 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.TAG_Type__c</fieldItem>
-                <identifier>RecordTAG_Type_cField</identifier>
+                <fieldItem>Record.TAG_Contact__c</fieldItem>
+                <identifier>RecordTAG_Contact_cField2</identifier>
             </fieldInstance>
         </itemInstances>
+        <name>Facet-3df36a33-48c5-4aad-b3b9-7a6bfca888f1</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
         <itemInstances>
-            <componentInstance>
-                <componentName>flexipage:blankSpace</componentName>
-                <identifier>flexipage_blankSpace2</identifier>
-            </componentInstance>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.IsStrategicPartner__c</fieldItem>
+                <identifier>RecordIsStrategicPartner_cField</identifier>
+            </fieldInstance>
         </itemInstances>
         <itemInstances>
             <fieldInstance>
@@ -137,27 +139,11 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.TAG_Notes__c</fieldItem>
-                <identifier>RecordTAG_Notes__cField</identifier>
+                <fieldItem>Record.OwnerId</fieldItem>
+                <identifier>RecordOwnerIdField2</identifier>
             </fieldInstance>
         </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentName>flexipage:blankSpace</componentName>
-                <identifier>flexipage_blankSpace3</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <fieldInstance>
-                <fieldInstanceProperties>
-                    <name>uiBehavior</name>
-                    <value>required</value>
-                </fieldInstanceProperties>
-                <fieldItem>Record.TAG_NoPersonInformation__c</fieldItem>
-                <identifier>RecordTAG_NoPersonInformation_cField</identifier>
-            </fieldInstance>
-        </itemInstances>
-        <name>Facet-8e4b65bb-2c84-41a2-8c2d-32cbc78010e9</name>
+        <name>Facet-cf4ae098-e6f9-44a7-94c3-e7ff0dbf6b4a</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -165,13 +151,23 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-8e4b65bb-2c84-41a2-8c2d-32cbc78010e9</value>
+                    <value>Facet-3df36a33-48c5-4aad-b3b9-7a6bfca888f1</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column3</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-dc8ebce7-4d98-4c12-98ca-6ad432468f39</name>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-cf4ae098-e6f9-44a7-94c3-e7ff0dbf6b4a</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:column</componentName>
+                <identifier>flexipage_column4</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-573c0316-1599-4571-b701-21a75c4ffe46</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -179,7 +175,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>columns</name>
-                    <value>Facet-dc8ebce7-4d98-4c12-98ca-6ad432468f39</value>
+                    <value>Facet-573c0316-1599-4571-b701-21a75c4ffe46</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>horizontalAlignment</name>
@@ -187,7 +183,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
-                    <value>Detaljer</value>
+                    <value>Samarbeidet</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:fieldSection</componentName>
                 <identifier>flexipage_fieldSection2</identifier>
@@ -199,7 +195,7 @@
                 <identifier>c_tagCollaborationParticipants</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-60bd5263-4550-482a-9905-0e2e542f3866</name>
+        <name>Facet-jyicij0s2n</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -211,6 +207,16 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.TAG_ReminderDate__c</fieldItem>
                 <identifier>RecordTAG_ReminderDate_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>none</value>
+                </fieldInstanceProperties>
+                <fieldItem>Record.Stage__c</fieldItem>
+                <identifier>RecordStage_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-4c4eec01-8c52-417f-8cfa-89bcc29b5b05</name>
@@ -290,19 +296,28 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>active</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-60bd5263-4550-482a-9905-0e2e542f3866</value>
+                    <value>Facet-jyicij0s2n</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Om samarbeidet</value>
+                    <value>Levere tjenester</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
-                <identifier>flexipage_tab</identifier>
+                <identifier>flexipage_tab4</identifier>
+                <visibilityRule>
+                    <booleanFilter>1 OR 2</booleanFilter>
+                    <criteria>
+                        <leftValue>{!Record.Stage__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Under</rightValue>
+                    </criteria>
+                    <criteria>
+                        <leftValue>{!Record.Stage__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>Etter</rightValue>
+                    </criteria>
+                </visibilityRule>
             </componentInstance>
         </itemInstances>
         <itemInstances>
@@ -323,6 +338,20 @@
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>hideUpdateButton</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>variant</name>
+                    <value>linear</value>
+                </componentInstanceProperties>
+                <componentName>runtime_sales_pathassistant:pathAssistant</componentName>
+                <identifier>runtime_sales_pathassistant_pathAssistant</identifier>
+            </componentInstance>
+        </itemInstances>
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>

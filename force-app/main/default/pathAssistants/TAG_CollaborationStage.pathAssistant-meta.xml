@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Collaboration__c</entityName>
+    <fieldName>Stage__c</fieldName>
+    <masterLabel>Collaboration Stage</masterLabel>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;&lt;strong style=&quot;font-size: 13px;&quot;&gt;Steg: Evaluering og oppfølging&lt;/strong&gt;&lt;/p&gt;</info>
+        <picklistValueName>Etter</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;&lt;strong&gt;Steg: Forarbeid og vurdering&lt;/strong&gt;&lt;/p&gt;</info>
+        <picklistValueName>Før</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;&lt;strong style=&quot;font-size: 13px;&quot;&gt;Steg: Levere tjenester&lt;/strong&gt;&lt;/p&gt;</info>
+        <picklistValueName>Under</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

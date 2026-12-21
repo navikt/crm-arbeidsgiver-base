@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsStrategicPartner__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Er arbeidsgiveren en strategisk partner?</inlineHelpText>
+    <label>Is Strategic Partner?</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -238,6 +238,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Stage__c</field>
+            <value>
+                <stringValue>Før</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>TAG_Account__c</field>
             <value>
                 <elementReference>accountId</elementReference>
